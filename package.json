@@ -1,0 +1,77 @@
+{
+  "name": "meep-30-supremo",
+  "version": "3.0.0",
+  "description": "Sistema de Gestão de Eventos Empresarial de Nova Geração - Performance 10x Superior",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm run setup:backend && npm run setup:frontend",
+    "setup:frontend": "cd frontend && npm install",
+    "setup:backend": "cd backend && pip install -r requirements.txt",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && python -m build",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "cd frontend && npm run test",
+    "test:backend": "cd backend && pytest",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && flake8 .",
+    "deploy:prod": "npm run build && npm run deploy:frontend && npm run deploy:backend",
+    "deploy:frontend": "cd frontend && npm run deploy",
+    "deploy:backend": "cd backend && python deploy.py",
+    "start:prod": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:frontend": "cd frontend && npm run preview",
+    "start:backend": "cd backend && gunicorn app.main:app -w 4 -k uvicorn.workers.UvicornWorker"
+  },
+  "keywords": [
+    "meep",
+    "eventos",
+    "gestão",
+    "cashless",
+    "vendas",
+    "impressão",
+    "comandas",
+    "analytics",
+    "ia",
+    "performance"
+  ],
+  "author": "MEEP 3.0 SUPREMO Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.0.2"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,jsx,ts,tsx}": [
+      "cd frontend && npm run lint:fix",
+      "git add"
+    ],
+    "backend/**/*.py": [
+      "cd backend && black .",
+      "cd backend && isort .",
+      "git add"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0",
+    "python": ">=3.11.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/meep30supremo/core"
+  },
+  "bugs": {
+    "url": "https://github.com/meep30supremo/core/issues"
+  },
+  "homepage": "https://meep30supremo.com"
+}

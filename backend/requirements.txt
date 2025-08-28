@@ -1,0 +1,99 @@
+# MEEP 3.0 SUPREMO - Backend Dependencies
+# FastAPI Core
+fastapi==0.103.2
+uvicorn[standard]==0.23.2
+gunicorn==21.2.0
+
+# Database & ORM
+sqlalchemy==2.0.21
+alembic==1.12.0
+psycopg2-binary==2.9.7
+redis==5.0.0
+
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+cryptography==41.0.4
+
+# MQTT Integration
+paho-mqtt==1.6.1
+aiomqtt==1.2.1
+
+# WebSocket Support
+python-socketio==5.8.0
+websockets==11.0.3
+
+# AI & Machine Learning
+openai==0.28.1
+langchain==0.0.305
+numpy==1.25.2
+pandas==2.1.1
+scikit-learn==1.3.0
+tensorflow==2.13.0
+
+# Image Processing & Printing
+Pillow==10.0.1
+reportlab==4.0.4
+qrcode[pil]==7.4.2
+
+# HTTP & API
+httpx==0.25.0
+requests==2.31.0
+aiofiles==23.2.1
+
+# Data Validation
+pydantic==2.4.2
+email-validator==2.0.0
+
+# Configuration & Environment
+python-decouple==3.8
+pydantic-settings==2.0.3
+
+# Logging & Monitoring
+structlog==23.1.0
+sentry-sdk[fastapi]==1.32.0
+prometheus-client==0.17.1
+
+# Task Queue
+celery==5.3.2
+flower==2.0.1
+
+# Testing
+pytest==7.4.2
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+httpx==0.25.0
+factory-boy==3.3.0
+
+# Development Tools
+black==23.9.1
+isort==5.12.0
+flake8==6.1.0
+pre-commit==3.4.0
+
+# Performance & Caching
+aioredis==2.0.1
+aiocache==0.12.2
+
+# File Upload & Storage
+python-magic==0.4.27
+boto3==1.28.85  # AWS S3 support
+
+# Date & Time
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Background Tasks
+apscheduler==3.10.4
+
+# CORS & Middleware
+python-cors==1.0.0
+
+# Documentation
+mkdocs==1.5.3
+mkdocs-material==9.4.2
+
+# Production Server
+uvloop==0.17.0  # High performance event loop
+orjson==3.9.7   # Fast JSON serialization

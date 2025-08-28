@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO Meta Tags -->
+  <title>MEEP 3.0 SUPREMO - Sistema de Gestão de Eventos</title>
+  <meta name="description" content="Sistema de Gestão de Eventos Empresarial de Nova Geração - Performance 10x Superior com IA Integrada">
+  <meta name="keywords" content="meep, eventos, gestão, cashless, vendas, impressão, comandas, analytics, ia">
+  <meta name="author" content="MEEP 3.0 SUPREMO Team">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://meep30supremo.com/">
+  <meta property="og:title" content="MEEP 3.0 SUPREMO - Sistema de Gestão de Eventos">
+  <meta property="og:description" content="Sistema de Gestão de Eventos Empresarial de Nova Geração - Performance 10x Superior">
+  <meta property="og:image" content="https://meep30supremo.com/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://meep30supremo.com/">
+  <meta property="twitter:title" content="MEEP 3.0 SUPREMO - Sistema de Gestão de Eventos">
+  <meta property="twitter:description" content="Sistema de Gestão de Eventos Empresarial de Nova Geração - Performance 10x Superior">
+  <meta property="twitter:image" content="https://meep30supremo.com/og-image.jpg">
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#8B5CF6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MEEP 3.0 SUPREMO">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Preconnect to External Resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Critical CSS - Inter Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Critical Inline Styles for Performance -->
+  <style>
+    /* Critical CSS for immediate render */
+    * {
+      box-sizing: border-box;
+    }
+    
+    html {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      -moz-tab-size: 4;
+      tab-size: 4;
+    }
+    
+    body {
+      margin: 0;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      font-variation-settings: normal;
+    }
+    
+    /* Loading Screen */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    }
+    
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(168, 85, 247, 0.3);
+      border-top: 3px solid #a855f7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Fade out animation */
+    .loading-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    /* Root element */
+    #root {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-spinner"></div>
+  </div>
+  
+  <!-- React Root -->
+  <div id="root"></div>
+  
+  <!-- Performance Monitoring Script -->
+  <script>
+    // Performance monitoring
+    window.addEventListener('load', function() {
+      if ('performance' in window) {
+        const perfData = performance.getEntriesByType('navigation')[0];
+        console.log('🚀 MEEP 3.0 SUPREMO Performance Metrics:');
+        console.log(`⚡ DOM Content Loaded: ${perfData.domContentLoadedEventEnd - perfData.domContentLoadedEventStart}ms`);
+        console.log(`🎨 First Paint: ${performance.getEntriesByType('paint')[0]?.startTime}ms`);
+        console.log(`📊 Total Load Time: ${perfData.loadEventEnd - perfData.loadEventStart}ms`);
+        
+        // Remove loading screen after React has mounted
+        setTimeout(() => {
+          const loadingScreen = document.getElementById('loading-screen');
+          if (loadingScreen) {
+            loadingScreen.classList.add('fade-out');
+            setTimeout(() => loadingScreen.remove(), 500);
+          }
+        }, 100);
+      }
+    });
+    
+    // PWA Install Prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      console.log('💎 PWA Install available');
+    });
+  </script>
+  
+  <!-- Main App Script -->
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

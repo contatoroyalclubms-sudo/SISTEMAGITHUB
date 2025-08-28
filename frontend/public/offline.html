@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEEP 3.0 SUPREMO - Offline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .offline-container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 24px;
+            padding: 48px 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .offline-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            opacity: 0.6;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        p {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            margin: 32px 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 16px 0;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            color: #22c55e;
+        }
+        
+        .retry-button {
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+        }
+        
+        .retry-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(139, 92, 246, 0.3);
+        }
+        
+        .retry-button:active {
+            transform: translateY(0);
+        }
+        
+        .status {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 24px;
+        }
+        
+        .status.checking {
+            color: #f59e0b;
+        }
+        
+        .status.online {
+            color: #22c55e;
+        }
+        
+        .status.offline {
+            color: #ef4444;
+        }
+        
+        .connection-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background: #ef4444;
+        }
+        
+        .connection-indicator.online {
+            background: #22c55e;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+        }
+        
+        .connection-indicator.checking {
+            background: #f59e0b;
+            animation: pulse 1s infinite;
+        }
+        
+        .app-info {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .app-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 8px;
+        }
+        
+        .app-version {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .offline-capabilities {
+            margin-top: 24px;
+            text-align: left;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .offline-capabilities h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+        }
+        
+        .capability-list {
+            list-style: none;
+        }
+        
+        .capability-list li {
+            font-size: 14px;
+            color: #cbd5e1;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .capability-list li::before {
+            content: "✓";
+            color: #22c55e;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 640px) {
+            .offline-container {
+                padding: 32px 24px;
+                margin: 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="logo">M3</div>
+        
+        <svg class="offline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m1 9 4-4v3a9 9 0 0 1 9 9"></path>
+            <path d="M20.2 20.2c.8-.8 1.2-1.9 1.2-3.2a9 9 0 0 0-9-9h-3v3l-4-4"></path>
+            <circle cx="12" cy="12" r="1"></circle>
+        </svg>
+        
+        <h1>Você está offline</h1>
+        <p>
+            Não foi possível conectar ao servidor. Verifique sua conexão com a internet 
+            e tente novamente. Algumas funcionalidades ainda estão disponíveis offline.
+        </p>
+        
+        <button class="retry-button" onclick="retryConnection()">
+            Tentar Novamente
+        </button>
+        
+        <div class="status offline" id="connection-status">
+            <span class="connection-indicator" id="connection-indicator"></span>
+            <span id="status-text">Desconectado</span>
+        </div>
+        
+        <div class="offline-capabilities">
+            <h3>Disponível Offline</h3>
+            <ul class="capability-list">
+                <li>Visualizar dados em cache</li>
+                <li>Consultar relatórios salvos</li>
+                <li>Acessar configurações do app</li>
+                <li>Registrar vendas (sync automático)</li>
+                <li>Visualizar eventos salvos</li>
+            </ul>
+        </div>
+        
+        <div class="features">
+            <div class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12l2 2 4-4"></path>
+                    <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                    <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                    <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                    <path d="M12 21c0-1 1-3 3-3s3 2 3 3-1 3-3 3-3-2-3-3"></path>
+                </svg>
+                Sincronização automática quando online
+            </div>
+            
+            <div class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+                Dados armazenados localmente
+            </div>
+            
+            <div class="feature-item">
+                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                PWA instalável
+            </div>
+        </div>
+        
+        <div class="app-info">
+            <div class="app-name">MEEP 3.0 SUPREMO</div>
+            <div class="app-version">Versão 3.0.0 - Sistema de Gestão de Eventos</div>
+        </div>
+    </div>
+
+    <script>
+        // Connection monitoring
+        let checkingConnection = false
+        
+        function updateConnectionStatus(online) {
+            const indicator = document.getElementById('connection-indicator')
+            const status = document.getElementById('connection-status')
+            const statusText = document.getElementById('status-text')
+            
+            if (checkingConnection) {
+                indicator.className = 'connection-indicator checking'
+                status.className = 'status checking'
+                statusText.textContent = 'Verificando conexão...'
+            } else if (online) {
+                indicator.className = 'connection-indicator online'
+                status.className = 'status online'
+                statusText.textContent = 'Conectado - Redirecionando...'
+                
+                // Redirect to main app after 1 second
+                setTimeout(() => {
+                    window.location.href = '/'
+                }, 1000)
+            } else {
+                indicator.className = 'connection-indicator'
+                status.className = 'status offline'
+                statusText.textContent = 'Desconectado'
+            }
+        }
+        
+        function retryConnection() {
+            checkingConnection = true
+            updateConnectionStatus(false)
+            
+            // Test connection by trying to fetch a small resource
+            fetch('/', { 
+                method: 'HEAD',
+                mode: 'no-cors',
+                cache: 'no-cache'
+            })
+            .then(() => {
+                checkingConnection = false
+                updateConnectionStatus(true)
+            })
+            .catch(() => {
+                checkingConnection = false
+                updateConnectionStatus(false)
+                
+                // Show error feedback
+                const button = document.querySelector('.retry-button')
+                const originalText = button.textContent
+                button.textContent = 'Ainda offline - Tente novamente'
+                button.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)'
+                
+                setTimeout(() => {
+                    button.textContent = originalText
+                    button.style.background = 'linear-gradient(135deg, #8b5cf6, #06b6d4)'
+                }, 2000)
+            })
+        }
+        
+        // Monitor online/offline events
+        window.addEventListener('online', () => {
+            updateConnectionStatus(true)
+        })
+        
+        window.addEventListener('offline', () => {
+            updateConnectionStatus(false)
+        })
+        
+        // Periodic connection check
+        setInterval(() => {
+            if (!navigator.onLine) return
+            
+            // Simple connectivity test
+            fetch('/manifest.json', { 
+                method: 'HEAD',
+                cache: 'no-cache',
+                signal: AbortSignal.timeout(5000)
+            })
+            .then(() => {
+                if (!checkingConnection) {
+                    updateConnectionStatus(true)
+                }
+            })
+            .catch(() => {
+                updateConnectionStatus(false)
+            })
+        }, 10000)
+        
+        // Initialize status
+        updateConnectionStatus(navigator.onLine)
+        
+        // Service Worker messages
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.addEventListener('message', (event) => {
+                const { type, data } = event.data
+                
+                switch (type) {
+                    case 'SYNC_COMPLETED':
+                        console.log(`Sync completed: ${data.syncedCount} items`)
+                        break
+                    case 'CACHE_UPDATED':
+                        console.log('Cache updated, new data available')
+                        break
+                }
+            })
+        }
+        
+        // Handle keyboard shortcuts
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'F5' || (event.ctrlKey && event.key === 'r')) {
+                event.preventDefault()
+                retryConnection()
+            }
+        })
+        
+        // Show install prompt if available
+        let deferredPrompt
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault()
+            deferredPrompt = e
+            
+            // Show install suggestion
+            const installDiv = document.createElement('div')
+            installDiv.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(139, 92, 246, 0.95);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 14px;
+                cursor: pointer;
+                z-index: 1000;
+                backdrop-filter: blur(10px);
+            `
+            installDiv.textContent = '📱 Instalar como App'
+            installDiv.onclick = () => {
+                deferredPrompt.prompt()
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('App instalado!')
+                    }
+                    deferredPrompt = null
+                    installDiv.remove()
+                })
+            }
+            
+            document.body.appendChild(installDiv)
+            
+            // Auto-hide after 10 seconds
+            setTimeout(() => {
+                if (installDiv.parentNode) {
+                    installDiv.remove()
+                }
+            }, 10000)
+        })
+    </script>
+</body>
+</html>

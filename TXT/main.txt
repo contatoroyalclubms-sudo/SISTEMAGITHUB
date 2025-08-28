@@ -1,0 +1,4 @@
+Este é o arquivo principal (main) da pasta TXT
+Sistema GitHub - Arquivo Principal
+
+Conteúdo inicial do projeto.
